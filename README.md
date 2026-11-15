@@ -2,6 +2,8 @@
 
 A small pixel-style hedgehog that walks, slides and spins on your Windows desktop.
 
+> **All code of this program was written by AI.** The author set the tasks and tested it.
+
 ![Hedgehog Desktop](hedgehog-preview.png)
 
 ## Download
