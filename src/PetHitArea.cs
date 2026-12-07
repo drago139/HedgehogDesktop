@@ -14,9 +14,14 @@ internal static class PetHitArea
     }
     internal static void MakeClickable(Bitmap image)
     {
+        MakeClickable(image,0,0,image.Width,image.Height);
+    }
+    internal static void MakeClickable(Bitmap image,int offsetX,int offsetY,int bodyWidth,int bodyHeight)
+    {
         // A layered window ignores fully transparent pixels before WM_NCHITTEST.
         // Alpha 1 supplies a virtually invisible hit surface independent of sprite holes.
+        RectangleF circle=Circle(bodyWidth,bodyHeight);circle.Offset(offsetX,offsetY);
         using(Graphics g=Graphics.FromImage(image))using(Brush fill=new SolidBrush(Color.FromArgb(1,0,0,0)))
-        {g.CompositingMode=CompositingMode.SourceOver;g.FillEllipse(fill,Circle(image.Width,image.Height));}
+        {g.CompositingMode=CompositingMode.SourceOver;g.FillEllipse(fill,circle);}
     }
 }

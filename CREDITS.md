@@ -1,7 +1,7 @@
 # Credits
 
-Character reference: supplied by the project owner.
-Spin animation: generated footage supplied by the owner, created with Google Gemini; extracted and processed into transparent sprite frames.
-Application: C# Windows Forms and Windows layered-window APIs.
+Character & sheriff hat references: supplied by the project owner.
+360-degree throw spin & blocky voxel winter hat: rendered from a clean custom 3D voxel model matching the reference hedgehog.
+Application: C# Windows Forms, Windows layered-window APIs (`UpdateLayeredWindow` / `CreateDIBSection`), and click-through interactive snow simulation.
 
-No external runtime libraries are bundled. .NET Framework4.8 is required.
+No external runtime libraries are bundled. .NET Framework 4.8 is required.

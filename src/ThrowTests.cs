@@ -28,8 +28,15 @@ internal static class ThrowTests
   Check(!motion.Active,"XY friction settles");
   motion.Launch(-1000,-1079,0,-3000);motion.Step(.1,plane,176,160);Check(motion.VelocityY>0,"top rebounds");
   motion.Launch(-1000,-161,0,3000);motion.Step(.1,plane,176,160);Check(motion.VelocityY<0,"bottom rebounds");
+  motion.Launch(-1000,-500,500,0);motion.Step(.1,plane,176,160);double pSlow=motion.Phase;
+  motion.Launch(-1000,-500,1800,0);motion.Step(.1,plane,176,160);double pMid=motion.Phase;
+  motion.Launch(-1000,-500,4200,0);motion.Step(.1,plane,176,160);double pMax=motion.Phase;
+  motion.Launch(-1000,-500,60,0);motion.Step(.1,plane,176,160);double pCrawl=motion.Phase;
+  Check(pMid>pSlow*3.0,"medium throw spins much faster than weak throw");
+  Check(pMax>pMid*2.0,"max throw spins >2x faster than 1800px/s throw");
+  Check(pCrawl>0&&pCrawl<0.4,"near-stop spin slows smoothly");
   Console.WriteLine("PASS: XY vertical/diagonal flick, radial speed limit, top/bottom rebounds, negative-origin bounds, eventual rest; no Z");
-  Console.WriteLine("PASS: flick left/right, slow/held placement, inertia, rebounds, negative bounds, friction settles, animation phase, catch and tiny screen");
+  Console.WriteLine("PASS: flick left/right, slow/held placement, inertia, rebounds, negative bounds, friction settles, strength-proportional spin, catch and tiny screen");
  }
 }
 

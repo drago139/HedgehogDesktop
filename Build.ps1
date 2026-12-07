@@ -1,4 +1,4 @@
-﻿param([string]$OutputPath='App\HedgehogDesktop.exe')
+param([string]$OutputPath='App\HedgehogDesktop.exe')
 $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $compiler='C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe'
@@ -33,9 +33,24 @@ if($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
 if($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
 Compress-Archive -Path 'assets\throw\*.png' -DestinationPath 'assets\throw-frames.zip' -Force
 Compress-Archive -Path 'assets\walk\*.png' -DestinationPath 'assets\hedgehog-frames.zip' -Force
-& $compiler /nologo /target:exe /out:evidence\RenderCacheTests.exe /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /resource:assets\hedgehog-frames.zip,HedgehogFrames /resource:assets\throw-frames.zip,ThrowFrames src\Native.cs src\PetRenderCache.cs src\PetFrames.cs src\PetHitArea.cs src\RenderCacheTests.cs
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+$hatZip = Join-Path $PSScriptRoot 'assets\hat-frames.zip'
+if (Test-Path -LiteralPath $hatZip) { Remove-Item -LiteralPath $hatZip -Force }
+[System.IO.Compression.ZipFile]::CreateFromDirectory((Join-Path $PSScriptRoot 'assets\hat'), $hatZip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+$santaZip = Join-Path $PSScriptRoot 'assets\santa-frames.zip'
+if (Test-Path -LiteralPath $santaZip) { Remove-Item -LiteralPath $santaZip -Force }
+[System.IO.Compression.ZipFile]::CreateFromDirectory((Join-Path $PSScriptRoot 'assets\santa'), $santaZip, [System.IO.Compression.CompressionLevel]::Optimal, $false)
+& $compiler /nologo /target:exe /out:evidence\RenderCacheTests.exe /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /resource:assets\hedgehog-frames.zip,HedgehogFrames /resource:assets\throw-frames.zip,ThrowFrames /resource:assets\hat-frames.zip,HatFrames /resource:assets\santa-frames.zip,SantaFrames src\Native.cs src\HatState.cs src\PetRenderCache.cs src\PetFrames.cs src\PetHitArea.cs src\RenderCacheTests.cs
 if($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
 & '.\evidence\RenderCacheTests.exe'
 if($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
-& $compiler /nologo /optimize+ /target:winexe /platform:anycpu ('/out:'+ $OutputPath) /win32icon:assets\hedgehog.ico /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Xml.Linq.dll /resource:assets\hedgehog-frames.zip,HedgehogFrames /resource:assets\throw-frames.zip,ThrowFrames src\Program.cs src\PetApplication.cs src\PetRoster.cs src\PetFrames.cs src\Native.cs src\PetRenderCache.cs src\Walker.cs src\PetHitArea.cs src\ThrowMotion.cs src\FrameClock.cs src\PetForm.cs
+& $compiler /nologo /target:exe /out:evidence\HatTests.exe /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /resource:assets\hedgehog-frames.zip,HedgehogFrames /resource:assets\throw-frames.zip,ThrowFrames /resource:assets\hat-frames.zip,HatFrames /resource:assets\santa-frames.zip,SantaFrames src\Native.cs src\SecretCode.cs src\HatState.cs src\PetRenderCache.cs src\PetFrames.cs src\PetHitArea.cs src\HatTests.cs
+if($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+& '.\evidence\HatTests.exe'
+if($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+& $compiler /nologo /target:exe /out:evidence\SnowTests.exe /reference:System.Drawing.dll src\Native.cs src\SnowField.cs src\SnowTests.cs
+if($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+& '.\evidence\SnowTests.exe'
+if($LASTEXITCODE -ne 0) {exit $LASTEXITCODE}
+& $compiler /nologo /optimize+ /target:winexe /platform:anycpu ('/out:'+ $OutputPath) /win32icon:assets\hedgehog.ico /reference:System.Drawing.dll /reference:System.Windows.Forms.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll /reference:System.Xml.Linq.dll /resource:assets\hedgehog-frames.zip,HedgehogFrames /resource:assets\throw-frames.zip,ThrowFrames /resource:assets\hat-frames.zip,HatFrames /resource:assets\santa-frames.zip,SantaFrames src\Program.cs src\PetApplication.cs src\PetRoster.cs src\PetFrames.cs src\Native.cs src\SecretCode.cs src\HatState.cs src\SecretCodeDialog.cs src\PetRenderCache.cs src\Walker.cs src\PetHitArea.cs src\ThrowMotion.cs src\FrameClock.cs src\SnowField.cs src\SnowOverlay.cs src\PetForm.cs
 exit $LASTEXITCODE

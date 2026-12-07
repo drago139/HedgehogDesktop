@@ -64,7 +64,7 @@ internal sealed class ThrowMotion
                 if(Y>bottom) {Y=bottom-(Y-bottom);VelocityY=-Math.Abs(VelocityY)*0.82;}
             }
             X=Math.Max(left,Math.Min(right,X));Y=Math.Max(top,Math.Min(bottom,Y));
-            Phase+=dt*(5+19*Math.Min(1,Speed/1800));
+            Phase+=dt*(Speed*0.045);
             double friction=Math.Exp(-0.65*dt);VelocityX*=friction;VelocityY*=friction;
         }
         if(!Active)Stop();
